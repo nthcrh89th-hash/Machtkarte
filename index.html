@@ -14,129 +14,168 @@
   weiterleiten();
   addEventListener("hashchange", weiterleiten);
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="raeume/favicon.png" type="image/png">
+<meta name="theme-color" content="#e9e5dc">
 <style>
-/* ===== 1. Farben und Grundwerte (wie Machtkarte und Chronologie) ===== */
+/* ===== 1. Farben und Grundwerte (wie die Räume-Seite: Papier, Georgia, gesperrte Kleinschrift) ===== */
 :root {
-  --grund: #0b0d11;
-  --flaeche: #1b2027;
-  --blaugrau: #8c98a3;
-  --salbei: #cfd6cd;
-  --weiss: #fff;
-  --gelb: #f2b705;                   /* nur als feine Linie und Fokusfarbe */
-  --kontur: rgba(140, 152, 163, .35);
-  --schrift: "Inter", "Segoe UI", system-ui, sans-serif;
+  --papier: #e9e5dc;
+  --papier-hover: #d9d9c9;
+  --tinte: #27332f;
+  --grau: #626b60;
+  --linie: #c2c5b8;
+  --kontur: #abb0a4;
+  --rost: #a14a2e;          /* Punkt im „K.“, Nummern */
+  --fokus: #bc6a37;
+  --buehne: #182323;        /* dunkle Fläche wie die 3D-Bühne */
+  --buehne-text: #f0ebd9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--grund); }
-body {
-  margin: 0; color: var(--salbei); background: var(--grund);
-  font: 400 1.0625rem/1.7 var(--schrift);
-  -webkit-font-smoothing: antialiased;
-}
+html { background: var(--papier); }
+body { margin: 0; color: var(--tinte); background: var(--papier); font-family: var(--sans); font-synthesis: none; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--gelb); outline-offset: 4px; }
-.mitte { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+.klein { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
 
-/* ===== 2. Kopfbereich ===== */
-.hero {
-  display: grid; gap: 2.5rem; align-items: center;
-  padding-block: clamp(3rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem);
+/* ===== 2. Kopfzeile (wie auf der Räume-Seite) ===== */
+.kopf {
+  height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 32px; border-bottom: 1px solid var(--linie);
 }
-/* Feine gelbe Linie als einziger Akzent über dem Kicker */
-.kicker {
-  display: flex; align-items: center; gap: 1rem;
-  font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--blaugrau);
-}
-.kicker::before { content: ""; flex: none; width: 2.5rem; height: 1px; background: var(--gelb); }
-h1 {
-  font-weight: 300; font-size: clamp(2.75rem, 7.5vw, 5.5rem); line-height: 1.05;
-  letter-spacing: -.025em; color: var(--weiss);
-  margin-block: 1.5rem 1rem;
-}
-.thema { font-weight: 500; font-size: clamp(1.05rem, 2vw, 1.35rem); letter-spacing: .01em; color: var(--salbei); }
-.einstieg { max-width: 36em; margin-top: 2rem; color: #a9b3bc; }
+.marke { font: 40px var(--serif); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.marke span { color: var(--rost); margin-left: -12px; }
+.marke small { font: 11px var(--sans); letter-spacing: 2px; margin-left: 15px; }
+.kopf .ausgabe b { padding: 10px; border: 1px solid var(--kontur); margin-left: 15px; }
 
-@media (max-width: 480px) { .kicker { letter-spacing: .1em; gap: .75rem; } }
+/* ===== 3. Einstieg: Text links, dunkle „Bühne“ rechts ===== */
+.einstieg { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--linie); }
+@media (min-width: 900px) { .einstieg { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.text { padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; }
+.eyebrow { font-size: 9px; letter-spacing: 1.7px; font-weight: bold; text-transform: uppercase; }
+.frage { font: 17px/1.5 var(--serif); color: var(--grau); margin-top: 10px; max-width: 26em; }
+.nummer { font: 44px var(--serif); color: var(--rost); margin: 34px 0 6px; }
+.nummer span { font: 8px var(--sans); letter-spacing: 1px; color: #667064; margin-left: 6px; }
+h1 { font: normal clamp(44px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -2px; margin: 6px 0 22px; }
+.lead { font: 21px/1.4 var(--serif); margin-bottom: 18px; }
+.beschreibung { font-size: 13px; line-height: 1.8; color: var(--grau); max-width: 34em; }
+.regel { border-top: 1px solid #bcc1b2; margin: 26px 0 18px; }
+.fuss { margin-top: auto; padding-top: 24px; font-size: 8px; letter-spacing: 1.3px; line-height: 2; text-transform: uppercase; }
 
-/* ===== 3. Emblem: gestufte Pyramide (Verweis auf die Machtkarte) ===== */
-.emblem { display: none; width: 100%; max-width: 280px; height: auto; justify-self: end; }
-@media (min-width: 900px) {
-  .hero { grid-template-columns: 1fr auto; gap: 4rem; }
-  .emblem { display: block; }
+.buehne {
+  position: relative; min-height: 420px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #243231 0%, var(--buehne) 70%);
+  color: var(--buehne-text);
 }
+.buehne-oben { position: absolute; top: 25px; left: 28px; right: 28px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 1.8px; }
+.buehne-oben span { background: #172320aa; padding: 8px 10px; border: 1px solid #c8ccb044; }
+.buehne-titel { position: absolute; left: 30px; bottom: 34px; right: 30px; text-shadow: 0 2px 12px #000; }
+.buehne-titel > span { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; }
+.buehne-titel p { font: 24px/1.3 var(--serif); margin-top: 9px; max-width: 22em; }
+/* dekorativ: offene Tür in einer Flucht von Rahmen (Verweis auf „Vor dem Gesetz“) */
+.tuer { position: absolute; inset: 70px 0 120px; margin: auto; width: min(70%, 340px); height: auto; }
 
-/* ===== 4. Unterseiten (Navigation) ===== */
-.nav-bereich { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--kontur); }
-h2 { font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.3; letter-spacing: -.01em; color: var(--weiss); }
-.nav-hinweis { max-width: 44em; margin-top: .75rem; color: #a9b3bc; }
-.karten { display: grid; gap: 1.25rem; margin-top: 2.5rem; grid-template-columns: 1fr; }
+/* ===== 4. Die Türen ===== */
+.tueren-bereich { padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px) clamp(48px, 7vw, 80px); }
+.tueren-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h2 { font: normal clamp(30px, 3.4vw, 42px) var(--serif); letter-spacing: -1px; margin-top: 10px; }
+.nav-hinweis { font-size: 13px; line-height: 1.8; color: var(--grau); max-width: 46em; margin-top: 12px; }
+.karten { display: grid; gap: 0; margin-top: 32px; grid-template-columns: 1fr; border-top: 1px solid var(--kontur); border-left: 1px solid var(--kontur); }
 @media (min-width: 600px)  { .karten { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .karten { grid-template-columns: repeat(4, 1fr); } }
+.karten li { border-right: 1px solid var(--kontur); border-bottom: 1px solid var(--kontur); }
 
-/* Gerade Karte, dünne Kontur; bei Hover/Fokus hellt die Kontur auf und eine feine gelbe Linie erscheint oben */
 .karte {
-  position: relative; display: flex; flex-direction: column; gap: .75rem; height: 100%;
-  min-height: 16rem; padding: 1.5rem 1.5rem 1.4rem;
-  color: var(--salbei); text-decoration: none; background: var(--flaeche);
-  border: 1px solid var(--kontur);
-  transition: border-color .25s ease, transform .25s ease;
+  display: flex; flex-direction: column; height: 100%; min-height: 18rem; padding: 24px 22px 22px;
+  text-decoration: none; transition: background .2s;
 }
-.karte::before {
-  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
-  background: var(--gelb); transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+.karte .nr { font: 44px var(--serif); color: var(--rost); line-height: 1; }
+.karte .nr small { font: 8px var(--sans); letter-spacing: 1px; color: #667064; margin-left: 6px; vertical-align: middle; }
+.karte h3 { font: normal 26px/1.1 var(--serif); letter-spacing: -.5px; margin: 18px 0 12px; }
+.karte p { margin-bottom: 22px; }
+.karte p { font-size: 12px; line-height: 1.8; color: var(--grau); }
+.karte .hinweis {
+  margin-top: auto; padding: 12px 16px; min-height: 44px; display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid var(--kontur); font-size: 14px;
 }
-a.karte[href]:hover, a.karte[href]:focus-visible { border-color: var(--blaugrau); transform: translateY(-3px); }
-a.karte[href]:hover::before, a.karte[href]:focus-visible::before { transform: scaleX(1); }
-.karte .nr { font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--blaugrau); }
-.karte h3 { font-weight: 500; font-size: 1.25rem; line-height: 1.3; letter-spacing: -.005em; color: var(--weiss); }
-.karte p { font-size: .96rem; line-height: 1.6; color: #b9c2bb; }
-.karte .hinweis { margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--kontur); font-weight: 500; font-size: .875rem; color: var(--weiss); }
-.karte .pfeil { display: inline-block; transition: transform .25s ease; }
-a.karte[href]:hover .pfeil, a.karte[href]:focus-visible .pfeil { transform: translateX(4px); }
-/* Platzhalter: ruhiger, ohne Fläche, nicht klickbar */
-.karte[aria-disabled="true"] { background: transparent; cursor: default; }
-.karte[aria-disabled="true"] h3 { color: var(--salbei); }
-.karte[aria-disabled="true"] .hinweis { color: var(--blaugrau); }
+a.karte[href]:hover, a.karte[href]:focus-visible { background: var(--papier-hover); }
+a.karte[href]:hover .hinweis, a.karte[href]:focus-visible .hinweis { background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
+a.karte[href]:focus-visible { outline-offset: -3px; }
+/* Platzhalter: blass, gestrichelt, nicht klickbar */
+.karte[aria-disabled="true"] { cursor: default; }
+.karte[aria-disabled="true"] .nr, .karte[aria-disabled="true"] h3 { color: #9aa094; }
+.karte[aria-disabled="true"] .hinweis { border-style: dashed; color: #8a9084; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
 
-/* ===== 5. Bewegung abschalten ===== */
-@media (prefers-reduced-motion: reduce) {
-  .karte, .karte::before, .karte .pfeil { transition: none; }
-  a.karte[href]:hover, a.karte[href]:focus-visible { transform: none; }
-  a.karte[href]:hover .pfeil, a.karte[href]:focus-visible .pfeil { transform: none; }
+/* ===== 5. Schmale Bildschirme ===== */
+@media (max-width: 1000px) { .kopf .projekt { display: none; } }
+@media (max-width: 650px) {
+  .kopf { height: 62px; padding: 0 18px; }
+  .marke { font-size: 32px; }
+  .kopf .ausgabe { font-size: 8px; letter-spacing: 1px; }
+  .kopf .ausgabe b { display: none; }
+  .buehne { min-height: 390px; }
+  .tuer { inset: 70px 0 125px; width: min(58%, 210px); }
+  .buehne-titel p { font-size: 20px; }
+  h1 { letter-spacing: -1px; }
 }
+@media (prefers-reduced-motion: reduce) { .karte { transition: none; } }
 </style>
 </head>
 <body>
 
-<header class="hero mitte">
-  <div>
-    <p class="kicker">Deutsch-Grundkurs · Franz Kafka</p>
-    <h1>Der Process</h1>
-    <p class="thema">Macht, Ohnmacht, Scheitern</p>
-    <p class="einstieg">Ein Bankprokurist wird eines Morgens verhaftet und erfährt nie, wessen man ihn beschuldigt. Diese Seiten fragen, wer in diesem Roman Macht ausübt, wie K.s Spielraum schrumpft und wie man das deuten kann.</p>
-  </div>
-  <!-- dekorativ: gestufte Pyramide wie auf der Machtkarte (Schwarz, Blaugrau, Salbei); Inhalt steht im Text, daher aria-hidden -->
-  <svg class="emblem" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
-    <g stroke="#fff" stroke-width="1.25" stroke-linejoin="miter">
-      <rect x="90" y="10" width="60" height="50" fill="#000"/>
-      <rect x="50" y="60" width="140" height="50" fill="#8c98a3"/>
-      <rect x="10" y="110" width="220" height="50" fill="#cfd6cd"/>
-    </g>
-    <line x1="10" y1="178" x2="230" y2="178" stroke="#f2b705" stroke-width="1"/>
-  </svg>
+<header class="kopf">
+  <a class="marke" href="./" aria-label="Der Process – Startseite">K<span>.</span> <small>DER PROCESS</small></a>
+  <span class="projekt klein">Macht &nbsp; / &nbsp; Ohnmacht &nbsp; / &nbsp; Scheitern</span>
+  <span class="ausgabe klein">Deutsch-Grundkurs <b>Q3</b></span>
 </header>
 
-<nav class="nav-bereich mitte" aria-labelledby="nav-titel">
-  <h2 id="nav-titel">Die Türen: Unterseiten</h2>
-  <p class="nav-hinweis">In Kafkas Legende „Vor dem Gesetz“ steht eine Tür offen und wird dennoch bewacht. Hier stehen die Türen offen; zwei sind noch verschlossen.</p>
+<main>
+<section class="einstieg">
+  <div class="text">
+    <p class="eyebrow">Franz Kafka · Der Process</p>
+    <p class="frage">Wer übt in diesem Roman Macht aus, und warum gelingt es Josef K. nie, seine Lage zu verbessern?</p>
+    <p class="nummer" aria-hidden="true">00 <span>STARTSEITE</span></p>
+    <h1>Der Process</h1>
+    <p class="lead">Macht, Ohnmacht, Scheitern</p>
+    <p class="beschreibung">Ein Bankprokurist wird eines Morgens verhaftet und erfährt nie, wessen man ihn beschuldigt. Diese Seiten fragen, wer in diesem Roman Macht ausübt, wie K.s Spielraum schrumpft und wie man das deuten kann.</p>
+    <div class="regel"></div>
+    <p class="eyebrow">Vier Türen · Machtkarte, Chronologie, Räume, Deutungen</p>
+    <p class="fuss">Schul-Website zum Deutsch-Grundkurs</p>
+  </div>
+
+  <div class="buehne" aria-hidden="true">
+    <div class="buehne-oben"><span>VOR DEM GESETZ</span><span>EINE TÜR STEHT OFFEN</span></div>
+    <!-- dekorativ: Flucht von Türrahmen, hinten Licht -->
+    <svg class="tuer" viewBox="0 0 300 260" focusable="false">
+      <defs><linearGradient id="licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0ebd9" stop-opacity=".9"/><stop offset="1" stop-color="#f0ebd9" stop-opacity=".25"/></linearGradient></defs>
+      <g fill="none" stroke="#c8ccb0" stroke-opacity=".55" stroke-width="1.2">
+        <rect x="20" y="10" width="260" height="240"/>
+        <rect x="70" y="45" width="160" height="205"/>
+        <rect x="105" y="75" width="90" height="175"/>
+        <line x1="20" y1="250" x2="105" y2="250"/><line x1="195" y1="250" x2="280" y2="250"/>
+      </g>
+      <rect x="128" y="100" width="44" height="150" fill="url(#licht)"/>
+      <polygon points="128,100 112,112 112,250 128,250" fill="#0e1716" stroke="#c8ccb0" stroke-opacity=".55"/>
+      <rect x="146" y="214" width="10" height="36" fill="#0e1716"/>
+    </svg>
+    <div class="buehne-titel"><span>Die Türen</span><p>Hier stehen die Türen offen. Eine ist noch verschlossen.</p></div>
+  </div>
+</section>
+
+<nav class="tueren-bereich" aria-labelledby="nav-titel">
+  <div class="tueren-kopf">
+    <div>
+      <p class="eyebrow">Unterseiten</p>
+      <h2 id="nav-titel">Die Türen</h2>
+    </div>
+  </div>
+  <p class="nav-hinweis">In Kafkas Legende „Vor dem Gesetz“ steht eine Tür offen und wird dennoch bewacht. Hier kann man eintreten.</p>
   <ul class="karten" id="tueren"></ul>
 </nav>
+</main>
 
 <script>
 /* ===== KONFIGURATION: Unterseiten =====
@@ -160,10 +199,10 @@ const UNTERSEITEN = [
 
 /* ===== Karten erzeugen ===== */
 document.getElementById("tueren").innerHTML = UNTERSEITEN.map((u, i) => {
-  const kopf = `<span class="nr">Tür ${i + 1}</span><h3>${u.titel}</h3><p>${u.text}</p>`;
+  const kopf = `<span class="nr">${String(i + 1).padStart(2, "0")}<small>TÜR</small></span><h3>${u.titel}</h3><p>${u.text}</p>`;
   const extern = /^https?:/.test(u.href || "");
   const li = u.href
-    ? `<a class="karte" href="${u.href}"${extern ? ' target="_blank" rel="noopener"' : ""} aria-label="${u.titel} öffnen${extern ? " (neuer Tab)" : ""}">${kopf}<span class="hinweis">Öffnen <span class="pfeil" aria-hidden="true">${extern ? "↗" : "→"}</span></span></a>`
+    ? `<a class="karte" href="${u.href}"${extern ? ' target="_blank" rel="noopener"' : ""} aria-label="${u.titel} öffnen${extern ? " (neuer Tab)" : ""}">${kopf}<span class="hinweis">Eintreten <span class="pfeil" aria-hidden="true">${extern ? "↗" : "›"}</span></span></a>`
     : `<a class="karte" aria-disabled="true">${kopf}<span class="hinweis">In Vorbereitung · folgt</span></a>`;
   return `<li>${li}</li>`;
 }).join("");

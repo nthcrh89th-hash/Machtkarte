@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Machtkarte – Der Process</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="raeume/favicon.png" type="image/png">
   <script>
     // Alter Link …/machtkarte.html#zeitleiste: Die Chronologie hat eine eigene Seite (beim Laden und bei Hash-Wechsel).
     function weiterleiten() { if (location.hash === "#zeitleiste") location.replace("chronologie.html"); }
@@ -16,12 +16,15 @@
   <link rel="stylesheet" href="themes.css">
 </head>
 <body>
-  <nav class="kopfleiste" aria-label="Seiten">
-    <a href="index.html">← Startseite</a>
-    <a href="machtkarte.html" aria-current="page">Machtkarte</a>
-    <a href="chronologie.html">Chronologie des Scheiterns</a>
-    <a href="raeume/">Räume des Gerichts</a>
-  </nav>
+  <header class="kopfleiste">
+    <a class="marke" href="index.html" title="Zur Startseite">K<span>.</span> <small>DER PROCESS</small></a>
+    <nav aria-label="Seiten">
+      <a href="index.html">← Startseite</a>
+      <a href="machtkarte.html" aria-current="page">Machtkarte</a>
+      <a href="chronologie.html">Chronologie des Scheiterns</a>
+      <a href="raeume/">Räume des Gerichts</a>
+    </nav>
+  </header>
   <main id="machtkarte" data-theme="hierarchie"></main>
 
   <script type="module">

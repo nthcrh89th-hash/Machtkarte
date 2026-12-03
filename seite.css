@@ -1,8 +1,29 @@
-/* Gemeinsam für machtkarte.html und chronologie.html: Seitenrahmen und Kopfleiste (Farben der Startseite). */
+/* Gemeinsam für machtkarte.html und chronologie.html: Seitenrahmen und Kopfleiste.
+   Die Kopfleiste folgt der Räume-Seite und der Startseite: Papierton, „K.“ in Georgia, gesperrte Kleinschrift. */
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1; }
-.kopfleiste { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: center; padding: .6rem 1.5rem; font: .85rem system-ui, sans-serif; background: #111; color: #eee; }
-.kopfleiste a { color: #f2b705; text-decoration: none; }
-.kopfleiste a:hover { text-decoration: underline; }
-.kopfleiste a:focus-visible { outline: 2px solid #f2b705; outline-offset: 3px; }
-.kopfleiste a[aria-current="page"] { color: #eee; text-decoration: none; cursor: default; }
+.kopfleiste {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
+  min-height: 78px; padding: 10px 32px; box-sizing: border-box;
+  background: #e9e5dc; color: #27332f; border-bottom: 1px solid #c2c5b8;
+  font-family: Arial, Helvetica, sans-serif; font-synthesis: none;
+}
+.kopfleiste .marke { font: 40px Georgia, serif; color: inherit; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.kopfleiste .marke span { color: #a14a2e; margin-left: -12px; }
+.kopfleiste .marke small { font: 11px Arial, sans-serif; letter-spacing: 2px; margin-left: 15px; }
+.kopfleiste nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.kopfleiste nav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: inherit;
+  border: 1px solid transparent; -webkit-tap-highlight-color: transparent;
+}
+.kopfleiste nav a:hover { background: #d9d9c9; }
+.kopfleiste nav a[aria-current="page"] { border-color: #abb0a4; cursor: default; }
+.kopfleiste nav a[aria-current="page"]:hover { background: none; }
+.kopfleiste a:focus-visible { outline: 3px solid #bc6a37; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .kopfleiste { min-height: 62px; padding: 8px 18px; }
+  .kopfleiste .marke { font-size: 32px; }
+  .kopfleiste nav { gap: 2px; margin-inline: -8px; }
+  .kopfleiste nav a { padding: 0 8px; font-size: 9px; letter-spacing: 1px; }
+}
