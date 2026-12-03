@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e9e5dc" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <title>Räume des Prozesses — Franz Kafka</title>
+      <style>.zur-startseite{font-size:10px;letter-spacing:2px;color:inherit;text-decoration:none;border:1px solid #aeb3a4;padding:8px 10px}.zur-startseite:hover{background:#d9d9c9}@media(max-width:650px){.edition{display:none}}</style>
+      <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+    <link rel="stylesheet" href="assets/app-J4L23PSE.css" />
+    <script type="module" src="assets/app-BLV43A4K.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../" title="Zur Startseite">K<span>.</span> <small>DER PROZESS</small></a
+      ><span class="project"
+        >MACHT &nbsp; / &nbsp; OHNMACHT &nbsp; / &nbsp; SCHEITERN</span
+      ><a class="zur-startseite" href="../">← Startseite</a><span class="edition">EINE RÄUMLICHE LEKTÜRE <b>01</b></span>
+    </header>
+    <main>
+      <aside class="intro">
+        <div class="eyebrow">CHRONOLOGIE DES SCHEITERNS</div>
+        <p id="project-question">Wie versucht Josef K., seine Lage zu verbessern, und warum misslingt ihm das dauerhaft?</p>
+        <label class="room-label" for="station">Ereignis auswählen</label
+        ><select id="station"></select
+        ><label class="room-label" for="room-select">Schauplatz erkunden</label
+        ><select id="room-select"></select>
+        <button id="explain">Handlung & Deutung <span>›</span></button>
+        <div class="chapter">
+          <span id="station-number">01</span> <span id="station-count"></span>
+        </div>
+        <h1 id="room-title">K.s Pensionszimmer</h1>
+        <span id="visit-position"></span>
+        <p class="lead" id="room-lead">Verhaftung in K.s Zimmer</p>
+        <p id="room-description">
+          K. erwartet sein Frühstück. Ein fremder Mann erscheint an seinem Bett.
+        </p>
+        <div class="rule"></div>
+        <span class="eyebrow" id="chapter-label">KAPITEL I · VERHAFTUNG</span>
+        <p class="caption">
+          Räumliche Inszenierung nach Franz Kafka. Verzerrung und Schatten sind
+          künstlerische Ergänzungen.
+        </p>
+        <div class="aside-bottom">
+          Erzählfolge der Berliner Ausgabe von 1925
+        </div>
+      </aside>
+      <section class="stage" aria-label="Interaktive räumliche Szene">
+        <div id="view">
+          <div id="character-label" class="character-label" hidden aria-hidden="true">
+            <strong></strong>
+            <span hidden></span>
+          </div>
+        </div>
+        <p id="text-view" role="status" hidden>
+          Die 3D-Ansicht benötigt WebGL 2. Alle Besuchsschritte, Quellen und
+          Lesarten sind in der Textansicht verfügbar.
+        </p>
+        <div class="stage-top">
+          <span id="event">MORGEN</span
+          ><span id="mode" role="status">FREIE BETRACHTUNG</span>
+        </div>
+        <div class="scene-title">
+          <span id="stage-name">DIE PENSION</span>
+          <h2 id="stage-heading">Verhaftung in K.s Zimmer</h2>
+          <p id="stage-cue" hidden></p>
+        </div>
+        <button id="cast-status" hidden type="button"></button>
+        <div class="door-action">
+          <button id="door">Tür öffnen <span>›</span></button>
+        </div>
+        <div class="controls">
+          <div class="scene-navigation">
+            <button id="previous-station">‹ Vorheriges Ereignis</button
+            ><button id="next-station">Nächstes Ereignis ›</button>
+          </div>
+          <div class="viewpoints" aria-label="Standpunkt wählen">
+            <button data-point="0" aria-pressed="true">
+              01 <span>Korridor</span></button
+            ><button data-point="1" aria-pressed="false">
+              02 <span>Schwelle</span></button
+            ><button data-point="2" aria-pressed="false">
+              03 <span>Kammer</span>
+            </button>
+            <button data-point="3" hidden>04 <span>Expedition</span></button>
+          </div>
+          <div class="playback">
+            <button id="tour">Führung starten</button
+            ><button id="reset" aria-label="Szene neu starten">
+              <span>Neustart</span>
+            </button>
+          </div>
+          <p id="hint">
+            Ziehen oder wischen zum Umschauen · Standpunkt antippen zum Bewegen
+          </p>
+        </div>
+        <p id="announcement" class="sr-only" aria-live="polite"></p>
+      </section>
+    </main>
+    <dialog id="explanation" aria-labelledby="explanation-title">
+      <div class="dialog-head">
+        <span class="eyebrow">HANDLUNG & DEUTUNG</span
+        ><button id="close" aria-label="Erklärung schließen">✕</button>
+      </div>
+      <h2 id="explanation-title">Verhaftung</h2>
+      <nav id="tabs" aria-label="Erklärung auswählen"></nav>
+      <article id="text"></article>
+      <p class="source">
+        Textgrundlage:
+        <a
+          id="source-link"
+          href="https://de.wikisource.org/wiki/Der_Prozess/1._Kapitel"
+          target="_blank"
+          rel="noopener"
+          >Der Prozess, Kapitel I · Ausgabe 1925 ›</a
+        >
+      </p>
+    </dialog>
+    
+  </body>
+</html>
