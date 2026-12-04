@@ -138,7 +138,7 @@ export default {
     {
       id: 'buerstner', ebene: 'umfeld', typ: 'figur', label: 'Fräulein Bürstner',
       quellen: 'Informell: Nähe, Anziehung; ihre einzige Macht ist, sich K. zu entziehen.',
-      handeln: 'Schreibmaschinistin, Nachbarin in der Pension. K. erzählt ihr nachts von der Verhaftung und küsst sie gegen ihren Willen. Danach meidet sie ihn; ihre Freundin Fräulein Montag zieht zu ihr ins Zimmer.',
+      handeln: 'Schreibmaschinistin, Nachbarin in der Pension. K. erzählt ihr nachts von der Verhaftung, spielt ihr den Aufseher vor und küsst sie beim Abschied auf Mund und Gesicht, nachdem sie ihn zum Gehen gedrängt hat. Danach meidet sie ihn; ihre Freundin Fräulein Montag zieht zu ihr ins Zimmer.',
       deutung: 'Sie steht für die bürgerliche Ordnung, aus der K. herausfällt. Hier ist K. selbst derjenige, der Macht ausübt.',
     },
 
@@ -184,6 +184,6 @@ export default {
     { von: 'bank', nach: 'k', text: 'Vorgesetzte; der Stellvertreter verdrängt ihn' },
     { von: 'grubach', nach: 'k', text: 'Vermieterin, soziale Kontrolle' },
     { von: 'grubach', nach: 'buerstner', text: 'verdächtigt ihren Lebenswandel' },
-    { von: 'k', nach: 'buerstner', text: 'bedrängt sie (Kuss gegen ihren Willen)' },
+    { von: 'k', nach: 'buerstner', text: 'bedrängt sie (Kuss, nachdem sie ihn zum Gehen gedrängt hat)' },
   ],
 };

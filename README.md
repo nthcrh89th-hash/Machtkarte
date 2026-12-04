@@ -28,6 +28,11 @@ Quelle ist das separate Räume-Projekt (Vite/TypeScript). Nach Änderungen dort:
     node werkzeuge/raeume-bauen.mjs <Ordner des Räume-Projekts> raeume
 
 Das Skript bündelt mit esbuild, setzt die Import-Map für three.js und den Link „← Startseite“.
+Danach die inhaltlichen Korrekturen aus der Textprüfung erneut anwenden, solange sie nicht in der Quelle stehen:
+
+    node werkzeuge/inhalt-korrekturen.mjs
+
+Prüfergebnisse: `INHALTSPRUEFBERICHT.md`.
 
 ## Prüfen
     node --test
