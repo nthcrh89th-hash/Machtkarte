@@ -54,17 +54,6 @@ export function abschnitt(titel, text, marke) {
   return s;
 }
 
-/** Wert 0–5 als Punktreihe mit Zahl (für Screenreader als Text). */
-export function punktwert(label, wert) {
-  const p = el('p', 'mk-machtgrad');
-  p.append(el('span', 'mk-machtgrad-label', label));
-  const punkte = el('span', 'mk-punkte');
-  punkte.setAttribute('aria-hidden', 'true');
-  for (let i = 1; i <= 5; i++) punkte.append(el('span', i <= wert ? 'mk-punkt ist-voll' : 'mk-punkt'));
-  p.append(punkte, el('span', 'mk-machtgrad-zahl', `${wert} / 5`));
-  return p;
-}
-
 /** Übersicht im Detailfeld, solange nichts ausgewählt ist. */
 export function uebersicht(ziel, { nummer, titel, untertitel, einleitung = [], legende = [] }) {
   if (nummer) ziel.append(el('p', 'mk-nummer', nummer)); // optionale Kennung wie die Türen der Startseite

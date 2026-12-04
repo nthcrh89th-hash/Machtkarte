@@ -20,7 +20,7 @@ export default {
   ],
 
   legende: [
-    'Spielraum 0–5 = Einschätzung von K.s Handlungsspielraum (Deutung, keine Angabe im Roman).',
+    'Höhe der Kurve = Einschätzung von K.s Handlungsspielraum (Deutung, keine Angabe im Roman).',
     'Figuren in einer Station anklicken → sie werden in der Machtkarte gezeigt.',
   ],
 

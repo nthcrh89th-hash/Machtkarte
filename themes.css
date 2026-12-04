@@ -11,7 +11,7 @@
   --serif: Georgia, "Times New Roman", serif;
   --font: Arial, Helvetica, sans-serif;
   --linie: #c2c5b8; --kontur: #abb0a4;
-  --rost: #a14a2e;                 /* Nummern, Deutung, Punktreihe (auf Papier) */
+  --rost: #a14a2e;                 /* Nummern, Deutung (auf Papier) */
   --fokus: #bc6a37;
   --akzent: var(--rost);
   --hervor: #e0914f;               /* heller Kupferton für aktive Linien/Kurve auf der dunklen Bühne (Stufen von Schwarz bis Salbei) */
@@ -73,8 +73,7 @@
 .mk[data-theme="hierarchie"] .mk-detail { color: var(--text); padding: 1.4rem 1.3rem; }
 .mk[data-theme="hierarchie"] .mk-detail-titel { font: normal 1.75rem/1.15 var(--serif); letter-spacing: -.5px; margin-bottom: .8rem; }
 .mk[data-theme="hierarchie"] .mk-detail-meta,
-.mk[data-theme="hierarchie"] .mk-abschnitt-titel,
-.mk[data-theme="hierarchie"] .mk-machtgrad-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gedaempft); }
+.mk[data-theme="hierarchie"] .mk-abschnitt-titel { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gedaempft); }
 .mk[data-theme="hierarchie"] .mk-abschnitt-titel { margin-top: 1.1rem; font-weight: normal; }
 .mk[data-theme="hierarchie"] .mk-hinweis { font: 1rem/1.5 var(--serif); font-style: normal; color: var(--gedaempft); }
 .mk[data-theme="hierarchie"] .mk-text { font-size: .85rem; line-height: 1.7; }
@@ -84,9 +83,6 @@
 /* „Deutung“: Rost-Linie statt Gelb */
 .mk[data-theme="hierarchie"] .mk-abschnitt[data-marke="deutung"] { border-left: 2px solid var(--rost); }
 .mk[data-theme="hierarchie"] .mk-abschnitt[data-marke="deutung"] .mk-text { font-family: var(--serif); font-size: .95rem; }
-/* Punktreihe (Spielraum) in Rost */
-.mk[data-theme="hierarchie"] .mk-punkt { border-width: 1px; border-color: var(--gedaempft); opacity: 1; }
-.mk[data-theme="hierarchie"] .mk-punkt.ist-voll { background: var(--rost); border-color: var(--rost); }
 
 /* Chronologie: Kurve und Fläche in Kupfer, Stationspunkte mit Georgia-Nummern, Schildchen im Papier-Look */
 .zl[data-theme="hierarchie"] .zl-achse { fill: var(--buehne-text); stroke: var(--buehne); stroke-width: 3px; paint-order: stroke; font: 10px Arial, sans-serif; letter-spacing: 2px; }

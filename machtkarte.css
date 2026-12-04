@@ -90,11 +90,4 @@
 .mk-abschnitt[data-marke="deutung"] { padding-left: .7rem; border-left: 3px solid var(--akzent); }
 .mk-abschnitt[data-marke="deutung"] .mk-text { font-style: italic; }
 
-/* Machtgrad als Punktreihe */
-.mk-machtgrad { display: flex; align-items: center; gap: .6rem; margin: 0 0 .4rem; font-size: .8rem; }
-.mk-machtgrad-label { letter-spacing: .1em; text-transform: uppercase; color: var(--gedaempft); font-size: .72rem; }
-.mk-punkte { display: inline-flex; gap: .25rem; }
-.mk-punkt { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid currentColor; opacity: .5; }
-.mk-punkt.ist-voll { background: var(--akzent); border-color: var(--akzent); opacity: 1; }
-
 .mk-legende { margin: .8rem 0 0; padding-left: 1.1rem; font-size: .8rem; line-height: 1.45; color: var(--gedaempft); }

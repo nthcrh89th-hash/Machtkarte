@@ -1,6 +1,6 @@
 // Zeitleiste: mountZeitleiste(container, chronologie, daten, { beiFigur }) baut die Chronologie auf.
 // Inhalte: chronologie.js (Stationen), daten.js (Figuren). Aussehen: zeitleiste.css + themes.css.
-import { el, svgEl, geruest, zeigeImBild, stufe, abschnitt, punktwert, uebersicht, escSetztZurueck } from './ansicht.js';
+import { el, svgEl, geruest, zeigeImBild, stufe, abschnitt, uebersicht, escSetztZurueck } from './ansicht.js';
 
 const B = 1000, H = 600;               // Zeichenmaß der Bühne
 const LINKS = 120, RECHTS = 920, OBEN = 40, UNTEN = 520;
@@ -70,7 +70,6 @@ export function mountZeitleiste(container, chronologie, daten, { beiFigur } = {}
     detail.append(
       el('p', 'mk-detail-meta', `Station ${i + 1} von ${n} · Kapitel „${s.kapitel}“`),
       el('h2', 'mk-detail-titel', s.titel),
-      punktwert('Spielraum', s.spielraum),
       abschnitt('K.s Versuch', s.versuch, 'roman'),
       abschnitt('Scheitern', s.scheitern, 'roman'),
       abschnitt('Deutung', s.deutung, 'deutung'),
