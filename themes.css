@@ -10,7 +10,7 @@
   --typ-instanz: #11151a; --typ-figur: #f4f6f5;
   --knoten-rand: 1px solid rgba(17, 21, 26, .35); --knoten-radius: 2px;
   --knoten-schatten: 0 2px 8px rgba(0, 0, 0, .35); --neigung: 0deg;
-  --kante: #8a949e; --kante-breite: 2px; --kante-dash: 2 6;
+  --kante: #8a949e; --kante-breite: 2px;
   --panel-bg: #0e1116; --panel-rand: 1px solid rgba(255, 255, 255, .6);
   --kulisse-fuellung: transparent; --kulisse-kontur: #ffffff; --kulisse-a: #1b2027; --kulisse-b: #2a313a;
   --kulisse-linie: rgba(255, 255, 255, .35);

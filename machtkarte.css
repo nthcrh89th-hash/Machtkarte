@@ -60,8 +60,6 @@
   fill: none; stroke: var(--kante); stroke-width: var(--kante-breite);
   opacity: .85; transition: opacity .2s, stroke .2s;
 }
-/* Informelle Beziehungen gestrichelt, formale durchgezogen */
-.mk-kante[data-art="informell"] { stroke-dasharray: var(--kante-dash); }
 .mk-kante { marker-end: url(#mk-pfeil); }
 .mk-pfeilspitze { fill: var(--kante); }
 .mk-pfeilspitze-aktiv { fill: var(--akzent); }

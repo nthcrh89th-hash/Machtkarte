@@ -9,8 +9,6 @@
 // - knoten (alle Textfelder optional): quellen = Machtquellen, handeln = was die Figur im Roman tut,
 //   deutung = Interpretation.
 // - beziehungen: "von" übt Macht/Einfluss auf "nach" aus (Pfeilrichtung).
-// - Arten: formal = Amt/offizielle Rolle (Linie durchgezogen), informell = sozial/privat (gestrichelt).
-//   Eine neue Art braucht eine Regel in machtkarte.css ([data-art="…"]).
 
 export default {
   titel: 'Machtkarte – Der Process',
@@ -24,14 +22,8 @@ export default {
 
   legende: [
     'Pfeil = übt Macht oder Einfluss aus (von → nach).',
-    'Durchgezogen = Amt/offizielle Rolle, gestrichelt = informell/privat.',
     'Dunkle Felder = Instanz, helle Felder = Figur.',
   ],
-
-  arten: {
-    formal: 'formal',
-    informell: 'informell',
-  },
 
   typen: {
     figur: 'Figur',
@@ -164,32 +156,32 @@ export default {
   ],
 
   beziehungen: [
-    { von: 'gericht', nach: 'k', art: 'formal', text: 'verhaftet, klagt an, verurteilt' },
-    { von: 'gericht', nach: 'richter', art: 'formal', text: 'setzt ihn ein – er ist nur ein niedriger Teil des Apparats' },
-    { von: 'gericht', nach: 'titorelli', art: 'formal', text: 'Auftraggeber: er malt die Richter' },
-    { von: 'gericht', nach: 'pruegler', art: 'formal', text: 'Vollstrecker seiner Strafen' },
-    { von: 'pruegler', nach: 'franz', art: 'formal', text: 'bestraft ihn wegen K.s Beschwerde' },
-    { von: 'pruegler', nach: 'willem', art: 'formal', text: 'bestraft ihn wegen K.s Beschwerde' },
-    { von: 'franz', nach: 'k', art: 'formal', text: 'verhaftet ihn' },
-    { von: 'willem', nach: 'k', art: 'formal', text: 'verhaftet ihn' },
-    { von: 'richter', nach: 'diener', art: 'formal', text: 'Vorgesetzter' },
-    { von: 'richter', nach: 'student', art: 'informell', text: 'Günstling' },
-    { von: 'richter', nach: 'k', art: 'formal', text: 'verhört ihn' },
-    { von: 'student', nach: 'frau', art: 'informell', text: 'trägt sie zum Untersuchungsrichter fort' },
-    { von: 'student', nach: 'diener', art: 'informell', text: 'der Diener muss es hinnehmen' },
-    { von: 'diener', nach: 'k', art: 'formal', text: 'führt ihn durch die Kanzleien' },
-    { von: 'frau', nach: 'k', art: 'informell', text: 'bietet Hilfe und Wissen an' },
-    { von: 'onkel', nach: 'huld', art: 'informell', text: 'alter Bekannter; vermittelt K. an ihn' },
-    { von: 'onkel', nach: 'k', art: 'informell', text: 'familiärer Druck' },
-    { von: 'huld', nach: 'k', art: 'formal', text: 'Verteidiger, hält ihn hin' },
-    { von: 'huld', nach: 'block', art: 'formal', text: 'demütigt ihn, macht ihn abhängig' },
-    { von: 'huld', nach: 'leni', art: 'informell', text: 'sie arbeitet für ihn' },
-    { von: 'leni', nach: 'k', art: 'informell', text: 'verführt ihn, rät zum Geständnis' },
-    { von: 'leni', nach: 'block', art: 'informell', text: 'sperrt ihn in die Kammer' },
-    { von: 'titorelli', nach: 'k', art: 'informell', text: 'erklärt die Arten des Freispruchs' },
-    { von: 'bank', nach: 'k', art: 'formal', text: 'Vorgesetzte; der Stellvertreter verdrängt ihn' },
-    { von: 'grubach', nach: 'k', art: 'informell', text: 'Vermieterin, soziale Kontrolle' },
-    { von: 'grubach', nach: 'buerstner', art: 'informell', text: 'verdächtigt ihren Lebenswandel' },
-    { von: 'k', nach: 'buerstner', art: 'informell', text: 'bedrängt sie (Kuss gegen ihren Willen)' },
+    { von: 'gericht', nach: 'k', text: 'verhaftet, klagt an, verurteilt' },
+    { von: 'gericht', nach: 'richter', text: 'setzt ihn ein – er ist nur ein niedriger Teil des Apparats' },
+    { von: 'gericht', nach: 'titorelli', text: 'Auftraggeber: er malt die Richter' },
+    { von: 'gericht', nach: 'pruegler', text: 'Vollstrecker seiner Strafen' },
+    { von: 'pruegler', nach: 'franz', text: 'bestraft ihn wegen K.s Beschwerde' },
+    { von: 'pruegler', nach: 'willem', text: 'bestraft ihn wegen K.s Beschwerde' },
+    { von: 'franz', nach: 'k', text: 'verhaftet ihn' },
+    { von: 'willem', nach: 'k', text: 'verhaftet ihn' },
+    { von: 'richter', nach: 'diener', text: 'Vorgesetzter' },
+    { von: 'richter', nach: 'student', text: 'Günstling' },
+    { von: 'richter', nach: 'k', text: 'verhört ihn' },
+    { von: 'student', nach: 'frau', text: 'trägt sie zum Untersuchungsrichter fort' },
+    { von: 'student', nach: 'diener', text: 'der Diener muss es hinnehmen' },
+    { von: 'diener', nach: 'k', text: 'führt ihn durch die Kanzleien' },
+    { von: 'frau', nach: 'k', text: 'bietet Hilfe und Wissen an' },
+    { von: 'onkel', nach: 'huld', text: 'alter Bekannter; vermittelt K. an ihn' },
+    { von: 'onkel', nach: 'k', text: 'familiärer Druck' },
+    { von: 'huld', nach: 'k', text: 'Verteidiger, hält ihn hin' },
+    { von: 'huld', nach: 'block', text: 'demütigt ihn, macht ihn abhängig' },
+    { von: 'huld', nach: 'leni', text: 'sie arbeitet für ihn' },
+    { von: 'leni', nach: 'k', text: 'verführt ihn, rät zum Geständnis' },
+    { von: 'leni', nach: 'block', text: 'sperrt ihn in die Kammer' },
+    { von: 'titorelli', nach: 'k', text: 'erklärt die Arten des Freispruchs' },
+    { von: 'bank', nach: 'k', text: 'Vorgesetzte; der Stellvertreter verdrängt ihn' },
+    { von: 'grubach', nach: 'k', text: 'Vermieterin, soziale Kontrolle' },
+    { von: 'grubach', nach: 'buerstner', text: 'verdächtigt ihren Lebenswandel' },
+    { von: 'k', nach: 'buerstner', text: 'bedrängt sie (Kuss gegen ihren Willen)' },
   ],
 };

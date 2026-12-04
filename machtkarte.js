@@ -15,7 +15,6 @@ export function pruefe(d) {
   });
   d.beziehungen.forEach((b) => {
     if (!knoten.has(b.von) || !knoten.has(b.nach)) fehler.push(`Beziehung ${b.von}→${b.nach}: unbekannter Knoten`);
-    if (!d.arten[b.art]) fehler.push(`Beziehung ${b.von}→${b.nach}: unbekannte Art "${b.art}"`);
   });
   if (fehler.length) throw new Error('Machtkarte-Daten fehlerhaft:\n' + fehler.join('\n'));
 }
@@ -102,7 +101,7 @@ export function mountMachtkarte(container, daten) {
       if (b.von !== k.id && b.nach !== k.id) return;
       const ausgehend = b.von === k.id;
       const andere = knotenVon.get(ausgehend ? b.nach : b.von).label;
-      const li = el('li', null, `${ausgehend ? '→' : '←'} ${andere} (${daten.arten[b.art]})`);
+      const li = el('li', null, `${ausgehend ? '→' : '←'} ${andere}`);
       if (b.text) li.append(el('span', 'mk-text', ' – ' + b.text));
       liste.append(li);
     });

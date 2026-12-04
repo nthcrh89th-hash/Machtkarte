@@ -25,7 +25,7 @@ export function zeichneKanten(gruppe, pos, groesse, beziehungen) {
     const bogen = laenge * 0.12; // leicht gekrümmt; Gegenrichtungen weichen sich so aus
     const sx = (a.x + z.x) / 2 - ((z.y - a.y) / laenge) * bogen;
     const sy = (a.y + z.y) / 2 + ((z.x - a.x) / laenge) * bogen;
-    const el = svgEl('path', { d: `M${a.x},${a.y} Q${sx},${sy} ${z.x},${z.y}`, class: 'mk-kante', 'data-art': b.art });
+    const el = svgEl('path', { d: `M${a.x},${a.y} Q${sx},${sy} ${z.x},${z.y}`, class: 'mk-kante' });
     gruppe.append(el);
     return { beziehung: b, el };
   });
