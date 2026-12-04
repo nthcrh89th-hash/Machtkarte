@@ -1,4 +1,4 @@
-/* Struktur der Machtkarte. Enthält KEINE Farben/Schriften – alles kommt aus themes.css. */
+/* Struktur der Machtkarte und der Bühne (Rahmen, Raster, Knoten, Detailfeld). Farben und Schriften kommen aus themes.css. */
 .mk {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(16rem, 28vw, 22rem);
@@ -66,7 +66,7 @@
 .mk-kante.ist-aktiv { stroke: var(--akzent); opacity: 1; stroke-width: calc(var(--kante-breite) * 1.6); marker-end: url(#mk-pfeil-aktiv); }
 
 /* Bei Auswahl alles Unbeteiligte zurücknehmen */
-.hat-auswahl .mk-knoten:not(.ist-aktiv):not(.ist-nah) { opacity: .35; }
+.hat-auswahl .mk-knoten:not(.ist-aktiv):not(.ist-nah) { opacity: .6; }
 .hat-auswahl .mk-kante:not(.ist-aktiv) { opacity: .12; }
 
 .mk-detail {

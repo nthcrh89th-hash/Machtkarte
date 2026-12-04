@@ -10,6 +10,7 @@
 // - Keine Seitenzahlen; Zitate nur, wenn am Roman geprüft.
 
 export default {
+  nummer: '02',
   titel: 'Chronologie des Scheiterns',
   untertitel: 'K.s Versuche, seine Lage zu verbessern – und warum sie scheitern. Eine Station anklicken.',
 

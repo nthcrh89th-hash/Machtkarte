@@ -4,6 +4,7 @@
 // („deutung“) stehen getrennt; „deutung“ wird auf der Seite als Deutung markiert.
 //
 // Regeln:
+// - nummer (optional): Kennung der Seite wie die Türen der Startseite, erscheint in der Übersicht des Detailfelds.
 // - ebenen: von oben (mächtig) nach unten (ohnmächtig) sortiert; untertitel ist optional.
 // - knoten.ebene verweist auf eine ebenen.id.
 // - knoten (alle Textfelder optional): quellen = Machtquellen, handeln = was die Figur im Roman tut,
@@ -11,6 +12,7 @@
 // - beziehungen: "von" übt Macht/Einfluss auf "nach" aus (Pfeilrichtung).
 
 export default {
+  nummer: '01',
   titel: 'Machtkarte – Der Process',
   untertitel: 'Wer mächtig wirkt, ist es oft nicht. Eine Figur anklicken für Details.',
 

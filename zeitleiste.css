@@ -1,4 +1,5 @@
-/* Struktur der Zeitleiste. Farben/Schriften kommen aus themes.css; Rahmen, Detailfeld, Bänder aus machtkarte.css. */
+/* Struktur der Chronologie (Stationen, Beschriftungen, Knöpfe). Farben/Schriften (Rost/Kupfer, Georgia, Papier-Look) kommen aus themes.css;
+   Bühne, Detailfeld und Spielraum-Bänder aus machtkarte.css. */
 .zl-achse { fill: var(--gedaempft); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
 .zl-linie { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-linejoin: round; }
 .zl-flaeche { fill: var(--akzent); opacity: .12; }
@@ -22,9 +23,9 @@
 }
 .zl-station[data-lage="oben"] .zl-titel { bottom: calc(100% + .4em); }
 .zl-station[data-lage="unten"] .zl-titel { top: calc(100% + .4em); }
-.zl-station:hover .zl-nummer, .zl-station.ist-aktiv .zl-nummer { transform: scale(1.2); background: var(--akzent); color: #111; }
+.zl-station:hover .zl-nummer, .zl-station.ist-aktiv .zl-nummer { transform: scale(1.2); background: var(--akzent); color: var(--knoten-bg); }
 .zl-station:focus-visible { outline: 3px solid var(--akzent); outline-offset: 4px; border-radius: 50%; }
-.hat-auswahl .zl-station:not(.ist-aktiv) { opacity: .45; }
+.hat-auswahl .zl-station:not(.ist-aktiv) { opacity: .6; }
 
 /* Figuren-Knöpfe und Blättern im Detailfeld */
 .zl-figuren, .zl-blaettern { display: flex; flex-wrap: wrap; gap: .4rem; }

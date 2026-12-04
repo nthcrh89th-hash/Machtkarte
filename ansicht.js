@@ -66,7 +66,8 @@ export function punktwert(label, wert) {
 }
 
 /** Übersicht im Detailfeld, solange nichts ausgewählt ist. */
-export function uebersicht(ziel, { titel, untertitel, einleitung = [], legende = [] }) {
+export function uebersicht(ziel, { nummer, titel, untertitel, einleitung = [], legende = [] }) {
+  if (nummer) ziel.append(el('p', 'mk-nummer', nummer)); // optionale Kennung wie die Türen der Startseite
   ziel.append(el('h2', 'mk-detail-titel', titel), el('p', 'mk-hinweis', untertitel));
   einleitung.forEach((t) => ziel.append(el('p', 'mk-text', t)));
   if (legende.length) {
