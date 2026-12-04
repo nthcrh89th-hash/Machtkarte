@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Der Process – Macht, Ohnmacht, Scheitern</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Schul-Website (Deutsch-Grundkurs) zu Franz Kafkas Roman „Der Process“: Machtkarte, Chronologie der Macht und mehr.">
+<meta name="description" content="Schul-Website (Deutsch-Grundkurs) zu Franz Kafkas Roman „Der Process“: Machtkarte, Chronologie der Macht und Räume des Gerichts.">
 <script>
   // Alte Links (…/Machtkarte/#machtkarte, #zeitleiste) führten früher direkt zur Ansicht: weiterleiten (beim Laden und bei Hash-Wechsel).
   function weiterleiten() {
@@ -84,8 +84,7 @@ h1 { font: normal clamp(44px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -2px
 h2 { font: normal clamp(30px, 3.4vw, 42px) var(--serif); letter-spacing: -1px; margin-top: 10px; }
 .nav-hinweis { font-size: 13px; line-height: 1.8; color: var(--grau); max-width: 46em; margin-top: 12px; }
 .karten { display: grid; gap: 0; margin-top: 32px; grid-template-columns: 1fr; border-top: 1px solid var(--kontur); border-left: 1px solid var(--kontur); }
-@media (min-width: 600px)  { .karten { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .karten { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .karten { grid-template-columns: repeat(3, 1fr); } }
 .karten li { border-right: 1px solid var(--kontur); border-bottom: 1px solid var(--kontur); }
 
 .karte {
@@ -142,7 +141,7 @@ a.karte[href]:focus-visible { outline-offset: -3px; }
     <p class="lead">Macht, Ohnmacht, Scheitern</p>
     <p class="beschreibung">Ein Bankprokurist wird eines Morgens verhaftet und erfährt nie, wessen man ihn beschuldigt. Diese Seiten fragen, wer in diesem Roman Macht ausübt, wie K.s Spielraum schrumpft und wie man das deuten kann.</p>
     <div class="regel"></div>
-    <p class="eyebrow">Vier Türen · Machtkarte, Chronologie, Räume, Deutungen</p>
+    <p class="eyebrow">Drei Türen · Machtkarte, Chronologie, Räume</p>
     <p class="fuss">Schul-Website zum Deutsch-Grundkurs</p>
   </div>
 
@@ -161,7 +160,7 @@ a.karte[href]:focus-visible { outline-offset: -3px; }
       <polygon points="128,100 112,112 112,250 128,250" fill="#0e1716" stroke="#c8ccb0" stroke-opacity=".55"/>
       <rect x="146" y="214" width="10" height="36" fill="#0e1716"/>
     </svg>
-    <div class="buehne-titel"><span>Die Türen</span><p>Hier stehen die Türen offen. Eine ist noch verschlossen.</p></div>
+    <div class="buehne-titel"><span>Die Türen</span><p>Hier stehen alle Türen offen.</p></div>
   </div>
 </section>
 
@@ -191,10 +190,7 @@ const UNTERSEITEN = [
     href: "chronologie.html" },
   { titel: "Räume des Gerichts",
     text: "Eine räumliche Lektüre in 3D: 13 Stationen an 14 Schauplätzen – von K.s Pensionszimmer über die Kanzleien bis zum Steinbruch.",
-    href: "raeume/" },
-  { titel: "Deutungsperspektiven",
-    text: "Der Roman unter zwei Blickwinkeln: psychoanalytische und politische, herrschaftskritische Lesart.",
-    href: null }
+    href: "raeume/" }
 ];
 
 /* ===== Karten erzeugen ===== */
