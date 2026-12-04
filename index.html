@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Der Process – Macht, Ohnmacht, Scheitern</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Schul-Website (Deutsch-Grundkurs) zu Franz Kafkas Roman „Der Process“: Machtkarte, Chronologie der Macht und Räume des Gerichts.">
+<meta name="description" content="Website zu Franz Kafkas Roman „Der Process“: Machtkarte, Chronologie der Macht und Räume des Gerichts.">
 <script>
   // Alte Links (…/Machtkarte/#machtkarte, #zeitleiste) führten früher direkt zur Ansicht: weiterleiten (beim Laden und bei Hash-Wechsel).
   function weiterleiten() {
@@ -49,7 +49,6 @@ a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
 .marke { font: 40px var(--serif); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .marke span { color: var(--rost); margin-left: -12px; }
 .marke small { font: 11px var(--sans); letter-spacing: 2px; margin-left: 15px; }
-.kopf .ausgabe b { padding: 10px; border: 1px solid var(--kontur); margin-left: 15px; }
 
 /* ===== 3. Einstieg: Text links, dunkle „Bühne“ rechts ===== */
 .einstieg { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--linie); }
@@ -63,7 +62,6 @@ h1 { font: normal clamp(44px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -2px
 .lead { font: 21px/1.4 var(--serif); margin-bottom: 18px; }
 .beschreibung { font-size: 13px; line-height: 1.8; color: var(--grau); max-width: 34em; }
 .regel { border-top: 1px solid #bcc1b2; margin: 26px 0 18px; }
-.fuss { margin-top: auto; padding-top: 24px; font-size: 8px; letter-spacing: 1.3px; line-height: 2; text-transform: uppercase; }
 
 .buehne {
   position: relative; min-height: 420px; overflow: hidden;
@@ -113,8 +111,6 @@ a.karte[href]:focus-visible { outline-offset: -3px; }
 @media (max-width: 650px) {
   .kopf { height: 62px; padding: 0 18px; }
   .marke { font-size: 32px; }
-  .kopf .ausgabe { font-size: 8px; letter-spacing: 1px; }
-  .kopf .ausgabe b { display: none; }
   .buehne { min-height: 390px; }
   .tuer { inset: 70px 0 125px; width: min(58%, 210px); }
   .buehne-titel p { font-size: 20px; }
@@ -128,7 +124,6 @@ a.karte[href]:focus-visible { outline-offset: -3px; }
 <header class="kopf">
   <a class="marke" href="./" aria-label="Der Process – Startseite">K<span>.</span> <small>DER PROCESS</small></a>
   <span class="projekt klein">Macht &nbsp; / &nbsp; Ohnmacht &nbsp; / &nbsp; Scheitern</span>
-  <span class="ausgabe klein">Deutsch-Grundkurs <b>Q3</b></span>
 </header>
 
 <main>
@@ -142,7 +137,6 @@ a.karte[href]:focus-visible { outline-offset: -3px; }
     <p class="beschreibung">Ein Bankprokurist wird eines Morgens verhaftet und erfährt nie, wessen man ihn beschuldigt. Diese Seiten fragen, wer in diesem Roman Macht ausübt, wie K.s Spielraum schrumpft und wie man das deuten kann.</p>
     <div class="regel"></div>
     <p class="eyebrow">Drei Türen · Machtkarte, Chronologie, Räume</p>
-    <p class="fuss">Schul-Website zum Deutsch-Grundkurs</p>
   </div>
 
   <div class="buehne" aria-hidden="true">
